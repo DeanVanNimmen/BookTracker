@@ -1,0 +1,43 @@
+<ContentPage
+    x:Name="PageRoot"
+    x:Class="BookTrackerApp.Views.ReadListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:BookTrackerApp.ViewModels">
+
+    <ContentPage.BindingContext>
+        <viewmodels:BookViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, *" Padding="10" RowSpacing="10">
+        <!-- Add Book button -->
+        <Button
+            Text="Add Book"
+            Command="{Binding AddBookCommand}"
+            Grid.Row="0" />
+
+        <!-- CollectionView -->
+        <CollectionView ItemsSource="{Binding UnreadBooks}" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem
+                                    Text="Delete"
+                                    BackgroundColor="Red"
+                                    Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.DeleteBookCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Label
+                            Text="{Binding Title}"
+                            FontAttributes="Bold"
+                            Padding="10" />
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

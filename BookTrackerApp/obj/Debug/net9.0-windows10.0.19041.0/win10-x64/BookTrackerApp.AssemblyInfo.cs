@@ -17,7 +17,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BookTrackerApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+e6bea18961c7aa41b245ac9e9a17e875c63b5f46")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+194c6be68563fbc184842edda81d26f69e817655")]
 [assembly: System.Reflection.AssemblyProductAttribute("BookTrackerApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BookTrackerApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

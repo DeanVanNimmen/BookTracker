@@ -1,0 +1,18 @@
+<ContentPage
+    x:Class="BookTrackerApp.Views.BookDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Padding="20">
+
+        <Entry Text="{Binding Title}" Placeholder="Title" />
+        <Entry Text="{Binding Author}" Placeholder="Author" />
+
+        <CheckBox IsChecked="{Binding IsRead}" />
+        <Label Text="Read" />
+
+        <Slider Minimum="1" Maximum="5" Value="{Binding Rating}" />
+        <Label Text="{Binding Rating, StringFormat='Rating: {0}'}" />
+
+    </VerticalStackLayout>
+</ContentPage>

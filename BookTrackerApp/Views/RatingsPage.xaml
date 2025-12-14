@@ -1,0 +1,27 @@
+<ContentPage
+    x:Class="BookTrackerApp.Views.RatingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:BookTrackerApp.ViewModels"
+    x:DataType="viewmodels:BookViewModel"
+    BackgroundColor="White">
+
+    <ContentPage.BindingContext>
+        <viewmodels:BookViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout Padding="20">
+        <Label Text="Rated Books" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+        <CollectionView ItemsSource="{Binding Books}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Padding="10" IsVisible="{Binding IsRead}">
+                        <Label Text="{Binding Title}" FontAttributes="Bold" />
+                        <Label Text="{Binding Author}" />
+                        <Label Text="{Binding Rating, StringFormat='Rating: {0}'}" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+</ContentPage>
